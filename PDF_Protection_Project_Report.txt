@@ -1,0 +1,108 @@
+
+Project Report: PDF Protection Tool
+
+----------------------------------------
+Project Objective
+----------------------------------------
+The aim of this project is to build a simple Python-based tool that can make any PDF file password-protected.
+- Input: an existing PDF file (e.g., sample.pdf)
+- Output: a new encrypted PDF file (e.g., protected.pdf)
+- The output PDF can only be opened by entering the correct password.
+
+----------------------------------------
+Tools & Technologies Used
+----------------------------------------
+- Python 3.x – Programming language
+- PyPDF2 library – To read, write, and encrypt PDF files
+- VS Code – IDE for development
+- Command Line / Terminal – To execute the script
+
+----------------------------------------
+Project Setup
+----------------------------------------
+1. Install Python 3.x
+2. Install the PyPDF2 library:
+   pip install PyPDF2
+3. Create a project folder → pdf_protection_tool_project
+4. Inside the folder, create a Python file → pdf_protector.py
+
+----------------------------------------
+Code Explanation
+----------------------------------------
+The project code is written in Python.
+
+import sys
+from PyPDF2 import PdfReader, PdfWriter
+
+- sys → to handle command-line arguments.
+- PdfReader → to read the input PDF file.
+- PdfWriter → to create and write a new encrypted PDF.
+
+Function: create_password_protected_pdf()
+-----------------------------------------
+def create_password_protected_pdf(input_pdf, output_pdf, password):
+    try:
+        pdf_reader = PdfReader(input_pdf)
+        pdf_writer = PdfWriter()
+
+        for page in pdf_reader.pages:
+            pdf_writer.add_page(page)
+
+        pdf_writer.encrypt(password)
+
+        with open(output_pdf, "wb") as f_out:
+            pdf_writer.write(f_out)
+
+    except FileNotFoundError:
+        print("[❌] Error: Input PDF file not found.")
+    except Exception as e:
+        print(f"[❌] Unexpected Error: {e}")
+
+- Reads the input PDF.
+- Copies all pages from input to output PDF.
+- Encrypts the output with the given password.
+- Saves the password-protected PDF.
+
+Main Section
+-----------------------------------------
+if __name__ == "__main__":
+    if len(sys.argv) != 4:
+        print("Usage: python pdf_protector.py <input.pdf> <output.pdf> <password>")
+    else:
+        input_pdf = sys.argv[1]
+        output_pdf = sys.argv[2]
+        password = sys.argv[3]
+        create_password_protected_pdf(input_pdf, output_pdf, password)
+
+- Takes 3 arguments: input file, output file, and password.
+- Example run:
+  python pdf_protector.py sample.pdf protected.pdf mypassword123
+
+----------------------------------------
+Project Execution
+----------------------------------------
+1. Place an input file (sample.pdf) inside the project folder.
+2. Run the script using:
+   python pdf_protector.py sample.pdf protected.pdf mypassword123
+3. Output:
+   - A new file protected.pdf will be generated.
+   - When opened, it will ask for the password (mypassword123).
+
+----------------------------------------
+Final Project Structure
+----------------------------------------
+pdf_protection_tool_project/
+│── pdf_protector.py   (main Python script)
+│── sample.pdf         (input PDF file)
+│── protected.pdf      (output password-protected PDF)
+
+----------------------------------------
+Key Learnings
+----------------------------------------
+- How to create a Python project from scratch.
+- Installing and using external libraries (PyPDF2).
+- Handling command-line arguments in Python.
+- Implementing PDF encryption with a password.
+- Writing error handling to make the project user-friendly.
+
+This completes the PDF Protection Tool project.
